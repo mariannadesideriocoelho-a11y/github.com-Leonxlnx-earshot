@@ -16,7 +16,12 @@
 body{margin:0;background:#FFF8EC}
 img{max-width:100%}
 a{color:#6B3FA0}a:hover{color:#4E2C78}
-@media (max-width:640px){h1{font-size:40px!important}h2{font-size:32px!important}section{padding-top:56px!important;padding-bottom:56px!important}}
+.hero-grid{max-width:1160px;margin:0 auto;display:grid;grid-template-columns:1.1fr 1fr;grid-template-areas:"text img" "cta img";column-gap:48px;row-gap:28px;align-items:center}
+.hero-text{grid-area:text;align-self:end}.hero-img{grid-area:img}.hero-cta{grid-area:cta;align-self:start}
+@media (max-width:860px){.hero-grid{grid-template-columns:1fr;grid-template-areas:"text" "img" "cta"}}
+.prints{columns:3 260px;column-gap:20px}
+.prints img{width:100%;display:block;margin:0 0 20px;break-inside:avoid;border-radius:22px;box-shadow:0 8px 0 rgba(107,63,160,.08);background:#fff}
+@media (max-width:640px){a[href*="pay.hotmart.com"]{padding:0 22px!important;font-size:17px!important;white-space:nowrap}h1{font-size:40px!important}h2{font-size:32px!important}section{padding-top:56px!important;padding-bottom:56px!important}}
 </style>
 <!-- Meta Pixel -->
 <script>
@@ -32,21 +37,18 @@ document.addEventListener('click',function(e){var a=e.target.closest('a[href*="p
 
 <!-- HERO -->
 <section style="background: #6B3FA0; color: #FFF8EC; padding: 72px 24px 88px">
-<div style="max-width: 1160px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; gap: 48px">
-<div style="flex: 1 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 24px; align-items: flex-start">
+<div class="hero-grid">
+<div class="hero-text" style="display: flex; flex-direction: column; gap: 24px; align-items: flex-start">
 <span style="display: inline-flex; align-items: center; justify-content: center; background: #FCEEAB; color: #6B3FA0; font-weight: 800; font-size: 15px; letter-spacing: 1px; padding: 12px 22px; border-radius: 999px; transform: rotate(-3deg); box-shadow: 4px 6px 0 rgba(0,0,0,.15)">SEM AÇÚCAR REFINADO</span>
 <h1 style="margin: 0; font-weight: 900; font-size: 58px; line-height: 1.04; letter-spacing: -1.5px">Uma base, oito trufinhas <span style="color: #FCEEAB">irresistíveis.</span></h1>
 <p style="margin: 0; font-size: 21px; line-height: 1.55; font-weight: 500">Sem açúcar refinado e com gosto de doce de verdade. Aprende a massa de tâmara que eu faço há anos e transforma ela em chocolate &amp; avelã, paçoquinha, pistache &amp; limão e mais. Pra ter no congelador, pra presentear, pra comer de colherada direto do pote (eu não julgo).</p>
-<div style="display: flex; flex-wrap: wrap; gap: 12px">
-<span style="background: #66835B; color: #FFF8EC; font-weight: 700; font-size: 14px; padding: 10px 18px; border-radius: 999px">8 SABORES</span>
-<span style="background: #66835B; color: #FFF8EC; font-weight: 700; font-size: 14px; padding: 10px 18px; border-radius: 999px">SEM GLÚTEN E SEM LACTOSE</span>
-<span style="background: #66835B; color: #FFF8EC; font-weight: 700; font-size: 14px; padding: 10px 18px; border-radius: 999px">2 BÔNUS</span>
 </div>
+<div class="hero-img" style="display: flex; justify-content: center">
+<img src="img/mockup.jpg" alt="E-book Trufinhas da Mari ao lado de trufas de avelã" style="width: 100%; max-width: 520px; border-radius: 40px; border: 12px solid #FFF8EC; box-shadow: 0 24px 50px rgba(30,10,40,.35)">
+</div>
+<div class="hero-cta" style="display: flex; flex-direction: column; gap: 16px; align-items: flex-start">
 <a href="https://pay.hotmart.com/K108564387D?checkoutMode=10" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; justify-content: center; min-height: 60px; background: #F28C45; color: #3B2A4D; text-decoration: none; font-weight: 800; font-size: 19px; padding: 0 36px; border-radius: 999px; box-shadow: 5px 7px 0 rgba(0,0,0,.18)">Quero minhas trufinhas →</a>
 <p style="margin: 0; font-size: 15px; font-weight: 600; color: #FCEEAB">Preço de lançamento R$ 24,90 até 01/12 • depois R$ 29,90</p>
-</div>
-<div style="flex: 1 1 400px; min-width: 0; display: flex; justify-content: center">
-<img src="img/mockup.jpg" alt="E-book Trufinhas da Mari ao lado de trufas de avelã" style="width: 100%; max-width: 520px; border-radius: 40px; border: 12px solid #FFF8EC; box-shadow: 0 24px 50px rgba(30,10,40,.35)">
 </div>
 </div>
 </section>
@@ -177,6 +179,15 @@ document.addEventListener('click',function(e){var a=e.target.closest('a[href*="p
 <h2 style="margin: 0; font-weight: 900; font-size: 42px; line-height: 1.1; color: #6B3FA0">Quem já provou a CRU</h2>
 <p style="margin: 0; font-size: 18px; line-height: 1.6">Mensagens de clientes que acompanharam a CRU Sem Disfarces durante esses 8 anos.</p>
 </div>
+<!-- PRINTS DE CONVERSA: salve os prints em img/ como depoimento-1.jpg, depoimento-2.jpg...
+     e troque o bloco "DEPOIMENTOS EM TEXTO" abaixo por este:
+<div class="prints">
+<img src="img/depoimento-1.jpg" alt="Print de conversa com cliente elogiando as trufinhas" loading="lazy">
+<img src="img/depoimento-2.jpg" alt="Print de conversa com cliente elogiando as trufinhas" loading="lazy">
+<img src="img/depoimento-3.jpg" alt="Print de conversa com cliente elogiando as trufinhas" loading="lazy">
+</div>
+-->
+<!-- DEPOIMENTOS EM TEXTO -->
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; align-items: stretch">
 <figure style="margin: 0; background: #FFFFFF; border-radius: 32px; padding: 32px; display: flex; flex-direction: column; gap: 18px; box-shadow: 0 8px 0 rgba(107,63,160,.08)">
 <span style="font-size: 56px; line-height: .6; font-weight: 900; color: #F28C45" aria-hidden="true">“</span>
@@ -226,6 +237,22 @@ document.addEventListener('click',function(e){var a=e.target.closest('a[href*="p
 </div>
 </section>
 
+<!-- GARANTIA -->
+<section style="padding: 88px 24px 0">
+<div style="max-width: 960px; margin: 0 auto; background: #FFFFFF; border-radius: 40px; padding: 44px 36px; display: flex; flex-wrap: wrap; align-items: center; gap: 36px; box-shadow: 0 8px 0 rgba(107,63,160,.08); border: 3px dashed #6B3FA0">
+<div style="flex: 0 0 auto; margin: 0 auto; width: 168px; height: 168px; border-radius: 999px; background: #6B3FA0; color: #FFF8EC; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; box-shadow: 0 0 0 8px #FCEEAB, 0 0 0 11px #6B3FA0; transform: rotate(-6deg)">
+<span style="font-size: 13px; font-weight: 800; letter-spacing: 2px">GARANTIA</span>
+<span style="font-size: 64px; font-weight: 900; line-height: 1">7</span>
+<span style="font-size: 15px; font-weight: 800; letter-spacing: 2px">DIAS</span>
+</div>
+<div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<h2 style="margin: 0; font-weight: 900; font-size: 38px; line-height: 1.1; color: #6B3FA0">Seu risco é zero</h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.65">Compre, abra o e-book e faça a sua primeira fornada de trufinhas. Se em até <b style="color: #6B3FA0">7 dias</b> você sentir que não é pra você, é só pedir o reembolso pela Hotmart e você recebe <b style="color: #6B3FA0">100% do valor de volta</b>, sem precisar explicar nada.</p>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #4E3F5E">A garantia é feita pela própria Hotmart, uma das maiores plataformas de produtos digitais do Brasil. Ou seja: você não depende de mim pra ter seu dinheiro de volta.</p>
+</div>
+</div>
+</section>
+
 <!-- FAQ -->
 <section style="padding: 88px 24px">
 <div style="max-width: 860px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px">
@@ -235,6 +262,9 @@ document.addEventListener('click',function(e){var a=e.target.closest('a[href*="p
 <div style="background: #FFFFFF; border-radius: 28px; padding: 26px 30px"><h3 style="margin: 0 0 8px; font-size: 19px; font-weight: 800; color: #6B3FA0">Preciso de processador?</h3><p style="margin: 0; font-size: 16px; line-height: 1.6">O liquidificador ajuda, mas o ideal mesmo é um processador: você consegue fazer quantidades maiores e a mistura fica mais homogênea.</p></div>
 <div style="background: #FFFFFF; border-radius: 28px; padding: 26px 30px"><h3 style="margin: 0 0 8px; font-size: 19px; font-weight: 800; color: #6B3FA0">Quanto tempo dura?</h3><p style="margin: 0; font-size: 16px; line-height: 1.6">São trufinhas caseiras e sem conservantes, então o prazo muda de receita pra receita. Como referência: até 7 dias na geladeira (5 nos sabores com laranja ou limão) e até 2 meses no congelador, sempre em pote bem fechado. No e-book eu explico direitinho como guardar e descongelar.</p></div>
 <div style="background: #FFFFFF; border-radius: 28px; padding: 26px 30px"><h3 style="margin: 0 0 8px; font-size: 19px; font-weight: 800; color: #6B3FA0">Dá pra vender?</h3><p style="margin: 0; font-size: 16px; line-height: 1.6">Dá sim! Pode fazer e vender as trufas pra ter uma renda extra. Tem até um bônus pra te ajudar a precificar.</p></div>
+<div style="background: #FFFFFF; border-radius: 28px; padding: 26px 30px"><h3 style="margin: 0 0 8px; font-size: 19px; font-weight: 800; color: #6B3FA0">Nunca fiz trufa. Consigo?</h3><p style="margin: 0; font-size: 16px; line-height: 1.6">Consegue! Eu te ensino a base, o ponto e o que fazer quando a massa fica mole, seca ou grudando. É bater no processador, enrolar e finalizar.</p></div>
+<div style="background: #FFFFFF; border-radius: 28px; padding: 26px 30px"><h3 style="margin: 0 0 8px; font-size: 19px; font-weight: 800; color: #6B3FA0">Por quanto tempo tenho acesso?</h3><p style="margin: 0; font-size: 16px; line-height: 1.6">Pra sempre. É um e-book em PDF: você baixa e ele fica com você. Abre no celular, no tablet ou no computador, e dá pra imprimir se preferir usar na cozinha.</p></div>
+<div style="background: #FFFFFF; border-radius: 28px; padding: 26px 30px"><h3 style="margin: 0 0 8px; font-size: 19px; font-weight: 800; color: #6B3FA0">E se eu não gostar?</h3><p style="margin: 0; font-size: 16px; line-height: 1.6">Você tem 7 dias de garantia pela Hotmart. Se achar que não é pra você, pede o reembolso direto na plataforma e recebe o valor de volta, sem precisar explicar nada.</p></div>
 <div style="background: #FFFFFF; border-radius: 28px; padding: 26px 30px"><h3 style="margin: 0 0 8px; font-size: 19px; font-weight: 800; color: #6B3FA0">Como recebo?</h3><p style="margin: 0; font-size: 16px; line-height: 1.6">Logo depois da compra, por e-mail, direto pela Hotmart.</p></div>
 </div>
 </section>
